@@ -26,7 +26,7 @@ st.set_page_config(
 )
 
 st.title("Suzuki Coupling Optimizer")
-st.write("Bayesian optimization for reaction conditions selection using the Pereira et al. dataset.")
+st.write("Bayesian optimization for reaction conditions selection using the Perera et al. dataset.")
 
 how_to_read = st.expander("How to read this chart?", on_change="rerun")
 if how_to_read.open:
@@ -70,9 +70,9 @@ with right:
     with col1:
         col1.metric(label="Best yield", value=f"{max_yield:.2f}%")
     with col2:
-        col2.metric(label="Median yield of 384 reactions:", value=f"{filtered_df["yield_uv"].median():.2f}%")
+        col2.metric(label="Median yield of 384 reactions:", value=f"{filtered_df['yield_uv'].median():.2f}%")
     with col3:
-        col3.metric(label="Reaction within 5% of the best", value=f"{sum(filtered_df["yield_uv"]>=0.95*max_yield)}")
+        col3.metric(label="Reaction within 5% of the best", value=f"{sum(filtered_df['yield_uv']>=0.95*max_yield)}")
     st.caption(f"Method comparison for {reactant1_choice} and {reactant2_choice}.", text_alignment="center")
     st.caption("Top-5: Found top 5 best conditions; ≥95%: Found reaction within 5% of the maximum", text_alignment='center')
     st.dataframe(summary_table_pair.rename(columns=col_mapper, index=index_mapper).style.format("{:.0%}".format))
@@ -87,7 +87,7 @@ with left:
 
 st.divider()
 
-st.header(f"On average, one-hot encoding with prior yields yielded in 40 experiments:", text_alignment="center")
+st.header(f"After 40 experiments, one-hot encoding with prior yield on average:", text_alignment="center")
 summary_table_40 = get_metrics(res, exp_num=30, get_table=True)
 summary_table_20 = get_metrics(res, exp_num=10, get_table=True)
 summary_table_20.set_index("method", inplace=True)
@@ -102,9 +102,9 @@ reached_top_5 = summary_table_40.loc["onehot+prior", "thr_by_pos"]
 reached_95 = summary_table_40.loc["onehot+prior", "thr_by_frac"]
 col1, col2 = st.columns(2)
 with col1:
-    col1.metric(label="Found a top 5 reaction:", value=f"{reached_top_5:.1%}", delta=f"{(reached_top_5-summary_table_40.loc["rs", "thr_by_pos"])*100:.3} percentage points", delta_color="green", delta_description="over RS")
+    col1.metric(label="Found a top 5 reaction:", value=f"{reached_top_5:.1%}", delta=f"{(reached_top_5-summary_table_40.loc['rs', 'thr_by_pos'])*100:.3} percentage points", delta_color="green", delta_description="over RS")
 with col2:
-    col2.metric(label="Reached 95% yield of maximum:", value=f"{reached_95:.1%}", delta=f"{(reached_95-summary_table_40.loc["rs", "thr_by_frac"])*100:.3} percentage points", delta_color="green", delta_description="over RS")
+    col2.metric(label="Reached 95% yield of maximum:", value=f"{reached_95:.1%}", delta=f"{(reached_95-summary_table_40.loc['rs', 'thr_by_frac'])*100:.3} percentage points", delta_color="green", delta_description="over RS")
 st.divider()
 st.caption("Comparison of methods across all pairs. Shown values are the means.", text_alignment='center')
 st.caption("Top-5: Found top 5 best conditions; ≥95%: Found reaction within 5% of the maximum", text_alignment='center')

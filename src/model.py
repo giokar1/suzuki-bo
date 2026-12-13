@@ -1,7 +1,6 @@
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import ConstantKernel as C, Matern, WhiteKernel, ConstantKernel as C
-import numpy as np
 
 def fit_gp(X, y, n_restarts_optimizer=5, seed=42):
     #builds a GP with a Matern Kernel

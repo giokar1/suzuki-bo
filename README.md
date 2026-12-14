@@ -42,7 +42,7 @@ Top-5: Runs that found top 5 best conditions; ≥95%: Runs that found a reaction
 
 ### Paired comparisons between two methods
 
-Top-5 metric: difference in the share of runs that found a top-5 condition (first method minus second).
+Top-5 metric: difference **in percentage points** in the share of runs that found a top-5 condition (first method minus second).
 
 | Comparison | 20 exp. | p | 40 exp. | p |
 | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Top-5 metric: difference in the share of runs that found a top-5 condition (firs
 | One-hot + prior vs RS + prior | **+32% ± 19** | 0.003 | **+38% ± 17** | <0.001 |
 
 <details>
-<summary>≥95% of best metric</summary>
+<summary>≥95% of best yield metric</summary>
 
 | Comparison | 20 exp. | p | 40 exp. | p |
 | --- | --- | --- | --- | --- |

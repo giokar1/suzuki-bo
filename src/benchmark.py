@@ -2,7 +2,7 @@ import pandas as pd
 from src.data import get_one_hot, mean_confidence_interval
 from src.features import prior_yields
 from src.optimize import run_bo, run_random_search, run_random_search_prior
-
+from scipy.stats import ttest_1samp
 
 # max_iter does not include starting points
 def benchmark(df, n_seeds=10, n_init=10, max_iter=30, cutoff_pos=5, cutoff_frac=0.95, one_hot = False, prior_values=False):
@@ -113,4 +113,6 @@ def pairs_diff(method1 : str, method2 : str, metrics : pd.DataFrame, metric="thr
     a = metrics[metrics["method"]==method1].set_index(["r1", "r2"])[metric]
     b = metrics[metrics["method"]==method2].set_index(["r1", "r2"])[metric]
     paired_diff = a - b
-    return mean_confidence_interval(paired_diff)
+    m, h = mean_confidence_interval(paired_diff)
+    p = ttest_1samp(paired_diff, 0).pvalue
+    return m,h,p

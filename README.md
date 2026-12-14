@@ -38,18 +38,34 @@ The paired difference between one-hot and RS methods is statistically significan
 | BO, descriptors + prior | 40% | 57% |	69% | 69% |
 | BO, one-hot + prior | 61% | 62% |	85% | 77% |
 
-Top-5: Share of runs that found top 5 best conditions; ≥95%: Share of runs that found a reaction within 5% of the maximum yield. Metrics averaged over the 15 pairs.
+Top-5: Runs that found top 5 best conditions; ≥95%: Runs that found a reaction within 5% of the maximum yield. Averaged over the 15 pairs.
 
 ### Paired comparisons between two methods
-| Comparison | Top-5, 20 exp. | ≥95%, 20 exp. | Top-5, 40 exp. | ≥95%, 40 exp. |
-| --- | --- | --- | --- | --- |
-| One-hot vs RS | **+20% ± 11** | **+19% ± 11** | **+41% ± 11** | **+24% ± 12** |
-| One-hot vs descriptors | +11% ± 12 | **+11% ± 11** | **+21% ± 10** | **+12% ± 7** |
-| One-hot + prior vs one-hot | +15% ± 20 | +5% ± 14 | +1% ± 9 | −1% ± 4 |
-| RS + prior vs RS | +4% ± 16 | +13% ± 17 | +3% ± 12 | +7% ± 11 |
-| One-hot + prior vs RS + prior | **+32% ± 19** | +11% ± 12 | **+38% ± 17** | **+16% ± 12** |
 
-Mean per-pair difference (first method minus second) ± 95% confidence interval, paired t-test over 15 reactant pairs. Bold: the interval excludes 0.
+Top-5 metric: difference in the share of runs that found a top-5 condition (first method minus second).
+
+| Comparison | 20 exp. | p | 40 exp. | p |
+| --- | --- | --- | --- | --- |
+| One-hot vs RS | **+20% ± 11** | 0.001 | **+41% ± 11** | <0.001 |
+| One-hot vs descriptors | +11% ± 12 | 0.080 | **+21% ± 10** | <0.001 |
+| One-hot + prior vs one-hot | +15% ± 20 | 0.12 | +1% ± 9 | 0.88 |
+| RS + prior vs RS | +4% ± 16 | 0.62 | +3% ± 12 | 0.55 |
+| One-hot + prior vs RS + prior | **+32% ± 19** | 0.003 | **+38% ± 17** | <0.001 |
+
+<details>
+<summary>≥95% of best metric</summary>
+
+| Comparison | 20 exp. | p | 40 exp. | p |
+| --- | --- | --- | --- | --- |
+| One-hot vs RS | **+19% ± 11** | 0.002 | **+24% ± 12** | <0.001 |
+| One-hot vs descriptors | **+11% ± 11** | 0.048 | **+12% ± 7** | 0.002 |
+| One-hot + prior vs one-hot | +5% ± 14 | 0.49 | −1% ± 4 | 0.50 |
+| RS + prior vs RS | +13% ± 17 | 0.11 | +7% ± 11 | 0.20 |
+| One-hot + prior vs RS + prior | +11% ± 12 | 0.088 | **+16% ± 12** | 0.014 |
+
+</details>
+
+Mean difference per pair ± 95% confidence interval and p-value from paired t-test over 15 reactant pairs. Bold = significant with p < 0.05.
 
 
 ## How does it work?

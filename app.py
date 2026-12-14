@@ -14,7 +14,10 @@ df = load_data(path_data)
 res = load_results(path=path_results)
 
 col_mapper = {"thr_by_pos":"Top-5", "thr_by_frac":"≥95%"}
-index_mapper = {'desc':'with descriptors', 'desc+prior':"with descriptors and prior yields", 'onehot':"one-hot encoded", 'onehot+prior':"one-hot encoded and prior yields", 'rs':'random selection'}
+index_mapper = {'desc':'with descriptors', 'desc+prior':"with descriptors and prior yields",
+                 'onehot':"one-hot encoded", 'onehot+prior':"one-hot encoded and prior yields",
+                 'rs':'random selection', 'rs+prior': 'random selection with prior yields'}
+
 col_mapper_summary = {"thr_by_pos_x":"Top-5 20", "thr_by_frac_x":"≥95% 20",
                       "thr_by_pos_y":"Top-5 40", "thr_by_frac_y":"≥95% 40"}
 
@@ -64,6 +67,8 @@ with right:
     exp_budget=st.radio("Choose the number of experiments:", [20, 40], index=1)
     st.divider()
     summary_table_pair = get_metrics(filtered_res, exp_num=exp_budget-10, get_table=True)
+    
+    summary_table_pair.drop(columns=[c for c in summary_table_pair.columns if "_ci" in c], inplace=True)
     summary_table_pair.set_index("method", inplace=True)
     
     col1, col2, col3 = st.columns(3)
@@ -90,6 +95,8 @@ st.divider()
 st.header(f"After 40 experiments, one-hot encoding with prior yield on average:", text_alignment="center")
 summary_table_40 = get_metrics(res, exp_num=30, get_table=True)
 summary_table_20 = get_metrics(res, exp_num=10, get_table=True)
+summary_table_40.drop(columns=[c for c in summary_table_40.columns if "_ci" in c], inplace=True)
+summary_table_20.drop(columns=[c for c in summary_table_20.columns if "_ci" in c], inplace=True)
 summary_table_20.set_index("method", inplace=True)
 summary_table_40.set_index("method", inplace=True)
 summary_table_20.sort_values('thr_by_pos', ascending=False, inplace=True)

@@ -2,7 +2,6 @@ from scipy.stats import norm
 import numpy as np
 import pandas as pd
 from src.model import fit_gp, predict
-from src.data import get_one_hot
 
 def expected_improvement(best_y, mu, sigma):
     sigma = np.maximum(sigma, 1e-9)
@@ -11,10 +10,10 @@ def expected_improvement(best_y, mu, sigma):
     return ei
 
 
-def run_bo(X_pool: pd.DataFrame, y_pool: pd.DataFrame, max_iter: int, n_init=10, init_seed=42, prior_values=False, one_hot=False):
+def run_bo(X: pd.DataFrame, y: pd.DataFrame, max_iter: int, n_init=10, init_seed=42, prior_values=False, one_hot=False):
     n_iter = 0
-    X_pool = X_pool.copy()
-    y_pool = y_pool.copy()
+    X_pool = X.copy()
+    y_pool = y.copy()
     if prior_values:
         best_prior_yields = X_pool["prior_yield"].sort_values(ascending=False).iloc[:n_init//2]
         X_pool.drop("prior_yield", axis=1, inplace=True)
@@ -60,4 +59,24 @@ def run_random_search(y_pool, max_iter, runs=100, n_init=10, init_seed=42, seed=
             pool = pool.drop(chosen_exp.index)
             best_rs_matrix[run, n_iter] = y_tested.max()
 
+    return best_rs_matrix
+
+def run_random_search_prior(X, y, max_iter, runs=100, n_init=10, init_seed=42, seed=0):
+    X_pool = X.copy()
+    y_pool = y.copy()
+    rng = np.random.default_rng(seed)
+    prior_chosen = X_pool["prior_yield"].sort_values(ascending=False).iloc[:n_init//2]
+    init = y_pool.loc[prior_chosen.index]
+    y_pool.drop(prior_chosen.index, inplace=True)
+    init = pd.concat([init, y_pool.sample(n=n_init//2, random_state=init_seed)])
+    best_rs_matrix = np.zeros((runs, max_iter))
+    for run in range(runs):
+        pool = y_pool.drop(init.index, errors="ignore")
+        y_tested = init.copy()
+        for n_iter in range(max_iter):
+            chosen_exp = pool.sample(n=1, random_state=int(rng.integers(0, 2**31-1)))
+            y_tested = pd.concat([y_tested, chosen_exp])
+            pool.drop(chosen_exp.index, inplace=True)
+            best_rs_matrix[run, n_iter] = y_tested.max()
+        
     return best_rs_matrix

@@ -3,6 +3,8 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+#Test notebooks
+scratch/
 # C extensions
 *.so
 

@@ -1,5 +1,8 @@
 import pandas as pd
 import streamlit as st
+import numpy as np
+import scipy.stats
+
 
 #reads HTE csv file and cleans it 
 @st.cache_data
@@ -13,7 +16,16 @@ def load_data(path="data/suzuki.xlsx") -> pd.DataFrame:
     di = {'MeOH/H2O_V2 9:1':'MeOH', 'THF_V2':'THF'}
     df.replace({'solvent':di}, inplace=True)
     df.fillna({'ligand':'No_Ligand', 'reagent':'No_Reagent'}, inplace = True)
-    return df              
+    return df
+          
+#returns mean, mean+-margin of error
+def mean_confidence_interval(data : pd.DataFrame, confidence=0.95):
+    a = np.asarray(data, dtype=float)
+    alpha = 1-confidence
+    n = len(a)
+    m, se = np.mean(a), scipy.stats.sem(a)
+    h = se * scipy.stats.t.ppf(1-alpha/2, n-1)
+    return m, h
 
 #filters the dataset for one reactant pair
 def filter_pair(df: pd.DataFrame, pair: tuple, one_hot=False) -> pd.DataFrame:
